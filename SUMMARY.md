@@ -241,6 +241,7 @@
   * [Wheat Head Segmentation](use-cases/agriculture/wheat-head-segmentation.md)
 * [Annotation Services](use-cases/annotation-services/README.md)
   * [Beyond Annotation: How Supervisely Builds a Production-Ready Instance Segmentation Dataset](use-cases/annotation-services/instance-segmentation-annotation-service.md)
+  * [Mouse, Pen, Trackball or Touch for Image Annotation](use-cases/annotation-services/image-annotation-input-devices.md)
 
 ## 👔 Enterprise Edition
 
