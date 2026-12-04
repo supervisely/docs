@@ -39,7 +39,7 @@ Put the recording in one folder with a `calibration.json` that names each lidar'
 
 ### How do I refine lidar extrinsic calibration?
 
-Set `"refine_calibration": true`. The import fits each lidar's mount from the recording, where the lidars see the same surfaces, merges with the fitted mounts, and reports each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm) in the task log and output. It needs at least two lidars, and it fits the lidars to each other: camera calibration stays as given.
+Set `"refine_calibration": true`. The import fits each lidar's mount from the recording, where the lidars see the same surfaces, merges with the fitted mounts, and reports each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm) in the task log, with a one-line summary in the task output. It needs at least two lidars, and it fits the lidars to each other: camera calibration stays as given.
 
 ### How do I color a point cloud from camera images?
 
@@ -80,9 +80,9 @@ To show it, we offset three mounts in the example's `calibration.json` and let t
 | Lidar | Offset we put into `calibration.json` | Correction the refinement found | Residual before → after |
 | --- | --- | --- | --- |
 | `front_bumper` | pitch +1.5°, 4 cm low | pitch −1.51°, z +4.0 cm | 10.5 cm → 0.4 cm |
-| `front_left` | yaw +1.2° | yaw −1.20° | 0.4 cm after |
+| `front_left` | yaw +1.2° | yaw −1.20° | 0.6 cm → 0.4 cm |
 | `rear_right` | roll +0.8°, 3 cm forward | roll −0.81°, x −2.8 cm | 4.7 cm → 0.4 cm |
-| the other three lidars | none | within 0.01° | 0.4 cm after |
+| the other three lidars | none | within 0.01° | 0.5–1.0 cm → 0.4 cm |
 
 The residual is the median distance from a lidar's points to the other lidars' surfaces. After the refinement it is 0.4 cm for every lidar. The fit took \~2 minutes.
 
@@ -90,7 +90,7 @@ The residual is the median distance from a lidar's points to the other lidars' s
 
 What to know about the refinement:
 
-- **Where to read the corrections.** Each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm; residual before → after) is in the task log, the task output line and the dataset's custom data (`multi_lidar` → `mount_corrections`).
+- **Where to read the corrections.** Each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm; residual before → after) is in the task log and in the dataset's custom data (`multi_lidar` → `mount_corrections`). The task output line sums it up, for example "3 of 6 lidar mounts corrected (up to 1.5° and 4 cm)".
 - **The whole rig stays in place.** The lidars are fitted to each other, which cannot tell whether the whole set of lidars is shifted. By default, the median correction over all lidars is taken out. If some mounts are measured and you trust them, list them in `trusted_lidars`: their given mounts are kept on average.
 - **A lidar without enough overlap keeps its mount.** If a lidar's fit has fewer than 1,000 matched point pairs with the others, or would move it more than 5° or 50 cm, its given mount is kept, and the report says the correction was not applied.
 - **Cameras are not refined.** The camera extrinsics stay as given in `calibration.json`.
@@ -165,7 +165,7 @@ For a large recording, upload it to Team Files first and run [Auto Import](https
 {% step %}
 ### Read the corrections in the task output
 
-The **Tasks** page shows the import's progress. When it finishes, the task output line and the task log list each lidar's mount correction and its residual before and after. The dataset description says what was done, and the dataset's custom data keeps the corrections. Open the dataset from the link in the task card.
+The **Tasks** page shows the import's progress. When it finishes, the task log lists each lidar's mount correction and its residual before and after, and the task output line sums it up (for example "3 of 6 lidar mounts corrected (up to 1.5° and 4 cm)"). The dataset description says what was done, and the dataset's custom data keeps the corrections. Open the dataset from the link in the task card.
 
 One episode goes into the dataset you imported into. Several recordings, or several lidars without merging, get a nested dataset each.
 {% endstep %}
@@ -178,7 +178,7 @@ Open the episode in the [3D Point Cloud and Episodes](../../labeling/3D-Point-Cl
 <figure><img src="../../.gitbook/assets/multi-lidar-labeling-tool-cameras.jpg" alt="The 3D point cloud episodes labeling tool showing a merged, colored frame of the simulated drive, with the camera photos panel next to the 3D views."><figcaption><p>A merged, colored frame in the 3D episodes labeling tool, with the camera photos of the same moment.</p></figcaption></figure>
 
 - **See the colors.** Open **Settings**, find **Color Mode** under **Cloud Points** and choose **RGB**. See [Transferring Colors from Photo Context to 3D Point Clouds](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#transferring-colors-from-photo-context-to-3d-point-clouds) for the other modes.
-- **Check an object in the photo.** Click **Match Camera Position** in the photo context panel to look at the cloud from that camera.
+- **Check an object in the photo.** In a camera's menu (**⋯**) in the photo context panel, choose **Move to camera position** to look at the cloud from that camera.
 - **Label once per moment.** Place a cuboid on the merged cloud instead of once per lidar, and follow it across frames with [3D Cuboid Tracking](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#3d-cuboid-tracking). Objects drawn on a photo can become 3D objects: see [2D to 3D Projection](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#2d-to-3d-projection).
 - **Split the work.** Assign episodes to annotators and reviewers with [labeling jobs](../../labeling/jobs/README.md).
 
