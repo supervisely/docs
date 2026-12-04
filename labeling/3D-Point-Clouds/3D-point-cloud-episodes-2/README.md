@@ -355,7 +355,7 @@ To enable this feature:
 3. Find the **Color Mode** setting.
 4. Click it - in the dropdown menu, you will see the following options:
    * **Z Code Height** _(default)_ - uses a gradient based on point height (Z coordinate).
-   * **RGB** - displays points using their original RGB values (if available).
+   * **RGB** - displays points using their original RGB values (if available), for example the colors a [multi-lidar import](../../../use-cases/automotive/multi-lidar-fusion.md) takes from the cameras.
    * **Distance From Center** - colors points based on their distance from the scanning device.
    * **Camera Device** - transfers real image colors from the photo context to the 3D point cloud.
 
@@ -477,6 +477,7 @@ By default, **AutoImport** automatically detects and supports the following form
 
 * [Supported formats for single point clouds (PCD, PLY, LAS, LAZ, etc.)](https://docs.supervisely.com/import-and-export/import/supported-annotation-formats/pointclouds)
 * [Supported formats for point cloud episodes](https://docs.supervisely.com/import-and-export/import/supported-annotation-formats/pointcloud_episodes)
+* [Multi-lidar recordings](../../../data-organization/import/import/supported-formats-pointcloud-episodes/multi_lidar.md): several lidars on one vehicle imported as one 360° point cloud per frame, optionally with refined lidar calibration and points colored from the cameras. See [Multi-Lidar Fusion](../../../use-cases/automotive/multi-lidar-fusion.md) for a walkthrough.
 
 AutoImport supports a **wider range of formats** than individual apps and does **automatic format detection**, which makes it the recommended method for most users.
 
