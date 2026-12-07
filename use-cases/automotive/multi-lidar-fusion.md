@@ -10,9 +10,8 @@ keywords:
   - autonomous driving data labeling
   - point cloud episodes
 description: >-
-  Import a multi-lidar drive into Supervisely as one 360° point cloud episode:
-  all lidars merged per frame, each lidar's mounting corrected from the data,
-  points colored from the cameras and camera photos attached to every frame.
+  Import a multi-lidar drive as one 360° point cloud episode: lidars merged
+  per frame, mounts corrected from the data, points colored from the cameras.
 ---
 
 # Multi-Lidar Fusion: Label One 360° Point Cloud per Moment
