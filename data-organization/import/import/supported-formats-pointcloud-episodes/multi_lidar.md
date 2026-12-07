@@ -32,7 +32,7 @@ For a walkthrough with before and after pictures, see [Multi-Lidar Fusion: Label
 **Data structure:** Information is provided below.
 
 {% hint style="info" %}
-With the Python SDK, install the extra dependencies of this format with `pip install "supervisely[multi-lidar]"` (scipy, pyarrow, DracoPy). The format name in the SDK is `multi_lidar`.
+With the Python SDK, install the extra dependencies of this format with `pip install "supervisely[multi-lidar]"` (scipy, pyarrow, DracoPy, and python-neo-lzf for compressed PCD files). The format name in the SDK is `multi_lidar`.
 {% endhint %}
 
 # Input files structure
