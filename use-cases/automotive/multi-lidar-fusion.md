@@ -83,8 +83,9 @@ The residual is the median distance from a lidar's points to the other lidars' s
 How the refinement treats your calibration:
 
 - **Every correction is reported.** Each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm; residual before → after) is in the task log and in the dataset's custom data (`multi_lidar` → `mount_corrections`).
-- **The whole rig stays in place.** The lidars are fitted to each other, which cannot tell whether the whole set of lidars is shifted, so the median correction over all lidars is taken out. If some mounts are measured and you trust them, list them in `trusted_lidars`: their given mounts are kept on average.
-- **A lidar without enough overlap keeps its mount.** If a lidar's fit has fewer than 1,000 matched point pairs with the others, or would move it more than 5° or 50 cm, its given mount is kept, and the report says the correction was not applied.
+- **The whole rig stays in place.** The lidars are fitted to each other, which cannot tell whether the whole set of lidars is shifted, so one lidar is held exactly as given: the reference lidar, or the lidars you list in `trusted_lidars` if some mounts are measured and you trust them. The others are fitted to it.
+- **A lidar the fit cannot improve keeps its mount.** If a lidar's fit has fewer than 1,000 matched point pairs with the others, would move it more than 5° or 50 cm, or would line it up worse with the others, its given mount is kept, the report says the correction was not applied, and the other lidars are fitted again without it.
+- **Vehicle poses are needed.** Without vehicle poses covering at least 3 frames, the car's own movement between the lidars' spins cannot be told from a mount error, so the mounts are kept as given and the task log says why.
 - **Cameras keep their calibration.** The camera extrinsics stay as given in `calibration.json`.
 
 ## Real colors from your cameras

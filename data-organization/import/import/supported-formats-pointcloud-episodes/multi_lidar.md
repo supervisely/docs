@@ -131,7 +131,7 @@ Other keys in the file, such as a vehicle name or notes, are ignored.
 | `images` | A folder of images; each file name is the capture time. |
 | `video` | A video file, instead of `images`. |
 | `frame_timestamps` | With `video`: a `.parquet` or `.csv` table with one row per video frame, in order. The column used is `import_options.camera_time_column` (default `timestamp`). |
-| `intrinsics` | OpenCV pinhole `fx`, `fy`, `cx`, `cy` in pixels. Optional `width` and `height` (read from the image when missing) and optional `distortion`. |
+| `intrinsics` | OpenCV pinhole `fx`, `fy`, `cx`, `cy` in pixels. Optional `width` and `height`: the image size the intrinsics are for (read from the image when missing; when the images have another size, the intrinsics are scaled to it). Optional `distortion`. |
 | `extrinsics_camera_to_vehicle` | The camera's mounting: camera frame to vehicle frame. |
 | `mask` | Optional. An image of the parts of your own vehicle the camera sees (white = own vehicle), drawn on the original image. Points under the mask are not colored from this camera. |
 
@@ -146,6 +146,7 @@ Other keys in the file, such as a vehicle name or notes, are ignored.
 # Times
 
 - **One clock** for the whole recording: lidars, cameras and vehicle poses. Any epoch works, for example Unix time or seconds since the start of the clip. All times are in `import_options.time_unit`: `s`, `ms`, `us` (default) or `ns`.
+- **Missing times** are skipped: a spin, point, image or video frame whose time is blank or not a number is left out. Hidden files (names starting with `.`, such as the `._` files macOS adds to archives) are ignored.
 - **PCD spin time** is the file name, a number such as `12.350000.pcd` or `1700000000123456.pcd`. Use the middle of the spin, or any fixed point of the spin, the same for all lidars.
 - **Image time** is the file name.
 - **Per-point time** (optional) enables motion correction point by point. In a PCD file, give either the field `timestamp` (absolute, same clock and unit; use a float64 field, SIZE 8, for large values) or `time_offset` (relative to the file's time, same unit).
@@ -165,11 +166,11 @@ All keys of `import_options` are optional. Unknown keys or wrong types are refus
 | Key | Default | What it does |
 | --- | --- | --- |
 | `merge_lidars` | `false` | `true`: one episode per recording; every frame is all lidars merged into one 360° point cloud in the vehicle frame. `false`: one episode per lidar, its points as recorded (PCD files are uploaded unchanged). |
-| `refine_calibration` | `false` | `true`: fit each lidar's mount from the recording, where the lidars see the same surfaces, and use the fitted mounts. The corrections per lidar (roll, pitch, yaw in degrees; x, y, z in cm; residual before → after) are reported in the task log, the task output line and the dataset's custom data. Needs at least 2 lidars. |
+| `refine_calibration` | `false` | `true`: fit each lidar's mount from the recording, where the lidars see the same surfaces, and use the fitted mounts. The corrections per lidar (roll, pitch, yaw in degrees; x, y, z in cm; residual before → after) are reported in the task log, the task output line and the dataset's custom data. Needs at least 2 lidars. Needs vehicle poses covering at least 3 frames: without them the mounts are kept as given and the task log says why. |
 | `colorize_from_cameras` | `false` | `true`: give every point an RGB color from the cameras (PCD field `rgb`; in the labeling tool, **Color Mode** → **RGB**). Points no camera sees keep a gray from their intensity. |
 | `time_unit` | `"us"` | The unit of every time in the recording: `s`, `ms`, `us`, `ns`. |
 | `reference_lidar` | the first lidar listed | The lidar whose spins set the merged episode's frames, one frame per spin. |
-| `trusted_lidars` | none | Lidars whose given mounts the refinement keeps on average, which pins the overall pose. By default, the median correction over all lidars is taken out. |
+| `trusted_lidars` | none | Lidars whose given mounts the refinement holds exactly; the other lidars are fitted to them. By default, the reference lidar is held. |
 | `camera_time_column` | `"timestamp"` | Which column of a video's frame-time table to use. |
 | `colorize_cameras` | all cameras | Names of the cameras used for coloring. The other cameras are still attached as photos. |
 | `max_range_m` | none | Drop points farther than this from their lidar (removes far noise). |
@@ -186,7 +187,7 @@ All keys of `import_options` are optional. Unknown keys or wrong types are refus
 
 **Merging.** Frames follow the reference lidar's spins. For each other lidar, the spin nearest in time within ±½ period is moved into the vehicle frame by its mount. With vehicle poses, each point is moved to the frame's time: `p(t_ref) = Pose(t_ref)⁻¹ · Pose(t_point) · p`. **In practice:** a static object that several lidars capture at slightly different moments while the vehicle moves lands in one place in the merged frame.
 
-**Calibration refinement.** The fit uses 10 frames spread over the recording. Each lidar's points (2–60 m, 30,000 sampled) are aligned to the other lidars' points (vehicle frame, motion-corrected, thinned on a 0.2 m voxel grid, with normals from 16 neighbors, planar neighborhoods only) by point-to-plane ICP (Gauss–Newton, Huber 5 cm, a weak prior toward the given mount proportional to the number of pairs). It runs 15 iterations per lidar and 3 rounds over all lidars, starting from the one that disagrees most, with match distances shrinking from 1 m to 0.15 m. After each round the overall pose is pinned: by the trusted lidars' mean correction, or by the median over all lidars. A lidar whose fit lacks overlap (fewer than 1,000 pairs) or moves more than 5° or 50 cm keeps its given mount and is reported as not applied. **In practice:** surfaces seen by several lidars, such as the road, line up into one surface instead of two.
+**Calibration refinement.** The fit uses 10 frames spread over the recording. Each lidar's points (2–60 m, 30,000 sampled) are aligned to the other lidars' points (vehicle frame, motion-corrected, thinned on a 0.2 m voxel grid, with normals from 16 neighbors, planar neighborhoods only) by point-to-plane ICP (Gauss–Newton, Huber 5 cm, a weak prior toward the given mount proportional to the number of pairs). It runs 15 iterations per lidar and 3 rounds over all lidars, starting from the one that disagrees most, with match distances shrinking from 1 m to 0.15 m. The trusted lidars, or else the reference lidar, are held exactly as given. A lidar whose fit lacks overlap (fewer than 1,000 pairs), moves more than 5° or 50 cm, or lines it up worse with the others keeps its given mount and is reported as not applied, and the others are fitted again without it. **In practice:** surfaces seen by several lidars, such as the road, line up into one surface instead of two.
 
 **Coloring.** Each camera gets a depth image at 2-pixel cells. A point is visible to a camera if it is no farther than the nearest depth within ±6 pixels plus a tolerance (0.25 m + 3% of the depth + a term for the ground's slope across the window). Points under the vehicle `mask` or outside the undistorted image are not colored by that camera. The camera that sees the point closest to its optical axis gives the color. Unseen points get gray = 70 + 0.7 × intensity (intensity 0–255; intensity in 0–1 is scaled). **In practice:** the color of a car in front is not painted onto the wall behind it.
 
