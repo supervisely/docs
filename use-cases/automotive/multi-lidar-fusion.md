@@ -30,7 +30,7 @@ What Supervisely does with your recording:
 - **Colors every point from the camera photos**, with a depth test so hidden points are not painted.
 - **Attaches the camera photos to every frame**, with their camera matrices, for 2D–3D labeling.
 
-Each step is one flag in your `calibration.json`, and each is off by default: you choose what the import does, and Supervisely does the work. In the drive on this page, 6 lidars and 6 cameras became one episode of 199 frames, and the worst-aligned lidar went from 10.5 cm to 0.4 cm away from the others.
+Each step is one flag in your `calibration.json`, and each is off by default: you choose what the import does, and Supervisely does the work. In the drive on this page, 6 lidars and 6 cameras became one episode of 199 frames, and the worst-aligned lidar went from 14% to 92% of its points within 5 cm of the others.
 
 ## One 360° point cloud for every moment
 
@@ -71,18 +71,18 @@ The merged episode seen from the side, with the height exaggerated 6×. Above, w
 
 To show the correction, three mounts in the example's `calibration.json` were offset on purpose. The refinement found all three:
 
-| Lidar | Offset put into `calibration.json` on purpose | Correction the refinement found | Residual before → after |
+| Lidar | Offset put into `calibration.json` on purpose | Correction the refinement found | Points within 5 cm, before → after |
 | --- | --- | --- | --- |
-| `front_bumper` | pitch +1.5°, 4 cm low | pitch −1.51°, z +4.0 cm | 10.5 cm → 0.4 cm |
-| `front_left` | yaw +1.2° | yaw −1.20° | 0.6 cm → 0.4 cm |
-| `rear_right` | roll +0.8°, 3 cm forward | roll −0.81°, x −2.8 cm | 4.7 cm → 0.4 cm |
-| the other three lidars | none | within 0.01° | 0.5–1.0 cm → 0.4 cm |
+| `front_bumper` | pitch +1.5°, 4 cm low | pitch −1.51°, z +3.9 cm | 14% → 92% |
+| `front_left` | yaw +1.2° | yaw −1.20° | 75% → 95% |
+| `rear_right` | roll +0.8°, 3 cm forward | roll −0.81°, x −2.8 cm | 54% → 95% |
+| the other three lidars | none | within 0.01° | 77–92% → 92–95% |
 
-The residual is the median distance from a lidar's points to the other lidars' surfaces. After the refinement it is 0.4 cm for every lidar. The fit took \~2 minutes.
+The share counts a lidar's points that lie within 5 cm of the surfaces the other lidars see. After the refinement it is 92–95% for every lidar. The fit took about 2.5 minutes.
 
 How the refinement treats your calibration:
 
-- **Every correction is reported.** Each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm; residual before → after) is in the task log and in the dataset's custom data (`multi_lidar` → `mount_corrections`).
+- **Every correction is reported.** Each lidar's correction (roll, pitch, yaw in degrees; x, y, z in cm; the share of points within 5, 10 and 20 cm of the other lidars, before → after) is in the task log and in the dataset's custom data (`multi_lidar` → `mount_corrections`).
 - **The whole rig stays in place.** The lidars are fitted to each other, which cannot tell whether the whole set of lidars is shifted, so one lidar is held exactly as given: the reference lidar, or the lidars you list in `trusted_lidars` if some mounts are measured and you trust them. The others are fitted to it.
 - **A lidar the fit cannot improve keeps its mount.** If a lidar's fit has fewer than 1,000 matched point pairs with the others, would move it more than 5° or 50 cm, or would line it up worse with the others, its given mount is kept, the report says the correction was not applied, and the other lidars are fitted again without it.
 - **Vehicle poses are needed.** Without vehicle poses covering at least 3 frames, the car's own movement between the lidars' spins cannot be told from a mount error, so the mounts are kept as given and the task log says why.
@@ -169,7 +169,7 @@ For a large recording, upload it to Team Files first and run [Auto Import](https
 {% step %}
 ### Read the corrections in the task output
 
-The **Tasks** page shows the import's progress. When it finishes, the task output line sums up the calibration refinement (for example "3 of 6 lidar mounts corrected (up to 1.5° and 4 cm)"), and the task log lists each lidar's correction with its residual before and after. The dataset description says what was done, and the dataset's custom data keeps the corrections. Open the dataset from the link in the task card.
+The **Tasks** page shows the import's progress. When it finishes, the task output line sums up the calibration refinement (for example "3 of 6 lidar mounts corrected (up to 1.5° and 4 cm)"), and the task log lists each lidar's correction with its alignment before and after. The dataset description says what was done, and the dataset's custom data keeps the corrections. Open the dataset from the link in the task card.
 
 One episode goes into the dataset you imported into. Several recordings, or several lidars without merging, get a nested dataset each.
 {% endstep %}
@@ -214,7 +214,7 @@ Simulated with CARLA (carla.org), MIT/CC-BY.
 ## Summary
 
 - **One 360° point cloud per moment**: `merge_lidars` turns several lidars into one episode, one merged frame per spin of the reference lidar, with the vehicle's motion compensated.
-- **One ground instead of two**: `refine_calibration` fits each lidar's mount from the data and reports the correction; in the example it found the three offsets put into the calibration on purpose and brought every lidar to 0.4 cm.
+- **One ground instead of two**: `refine_calibration` fits each lidar's mount from the data and reports the correction; in the example it found the three offsets put into the calibration on purpose and brought every lidar to 92–95% of its points within 5 cm of the others.
 - **Real colors without leaks**: `colorize_from_cameras` colors points from the cameras with a depth test; unseen points stay intensity gray.
 - **Camera photos on every frame**, with their matrices, for 2D–3D labeling.
 - You upload the recording with one `calibration.json` and choose the flags, all off by default; **Auto Import** does the rest in a **Point Cloud Episodes** project.
