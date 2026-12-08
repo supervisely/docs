@@ -1,9 +1,7 @@
 ---
 description: >-
-  Import a multi-lidar recording (several lidars, optional cameras and vehicle
-  poses, described by one calibration.json) as point cloud episodes, with
-  optional lidar merging, extrinsic calibration refinement and camera
-  colorization.
+  Import a multi-lidar recording as point cloud episodes, with optional lidar
+  merging, calibration refinement and coloring from cameras.
 ---
 
 # Overview
