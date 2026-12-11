@@ -9,6 +9,8 @@ keywords:
   - 360 point cloud annotation
   - autonomous driving data labeling
   - point cloud episodes
+  - 3d cuboid annotation
+  - lidar object tracking
 description: >-
   Import raw multi-lidar drives: Supervisely merges the lidars into one 360°
   cloud, corrects their mounts from the data and colors points from your cameras.
@@ -29,7 +31,18 @@ What Supervisely does with your recording:
 - **Colors every point from the camera photos**, with a depth test so hidden points are not painted.
 - **Attaches the camera photos to every frame**, with their camera matrices, for 2D–3D labeling.
 
-Each step is one flag in your `calibration.json`, and each is off by default: you choose what the import does, and Supervisely does the work. In the drive on this page, 6 lidars and 6 cameras became one episode of 199 frames, and the worst-aligned lidar went from 14% to 92% of its points within 5 cm of the others.
+Each step is one flag in your `calibration.json`, and each is off by default: you choose what the import does, and Supervisely does the work. In the drive on this page, 6 lidars and 6 cameras became one episode of 199 frames, and the worst-aligned lidar went from 14% to 92% of its points within 5 cm of the others. To try it without data of your own, start with the [sample project](#try-it-on-the-sample-project).
+
+## Why vehicles carry several lidars
+
+One lidar does not see everything around a car, so vehicles built to collect driving data carry several, together with cameras:
+
+- **Full coverage.** The A2D2 dataset was recorded with five lidars and six cameras that together cover the whole surroundings of the car ([Geyer et al., 2020](https://arxiv.org/abs/2004.06320)). PandaSet pairs a 360° spinning lidar with a forward-facing long-range lidar and six cameras ([Xiao et al., 2021](https://arxiv.org/abs/2112.12610)).
+- **Training perception models.** Detection and tracking models for self-driving are trained and evaluated on synchronized, calibrated lidar and camera data with 3D labels ([Waymo Open Dataset, Sun et al., 2019](https://arxiv.org/abs/1912.04838)).
+- **Calibration between the lidars.** Several lidars help only when their mounts are known precisely: imprecise mounts hurt localization and perception, which is why researchers calibrate multiple lidars from the scene itself ([Jiao et al., 2019](https://arxiv.org/abs/1905.04912)).
+- **Camera–lidar fusion.** Adding what the cameras see to each lidar point improves 3D object detection ([PointPainting, Vora et al., 2019](https://arxiv.org/abs/1911.10150)).
+
+The sections below show what Supervisely does for each: merging, calibration, color from the cameras, and labeling with cuboids tracked across frames.
 
 ## One 360° point cloud for every moment
 
@@ -106,6 +119,12 @@ The same frames from the driver's position twice: above in the labeling tool's I
 If a camera sees part of your own car (hood, mirrors), give that camera a `mask` image (white = own vehicle), and points behind those parts are not colored from it.
 {% endhint %}
 
+## Try it on the sample project
+
+The sample project [Multi-Lidar Urban Drive (Simulated)](https://ecosystem.supervisely.com/projects/multi-lidar-fusion-urban-drive) holds one **Point Cloud Episodes** episode of 30 merged frames of the drive on this page (frames 120–149). Each frame has about 207,000 points colored from the cameras, with the six camera photos and their calibration attached. It has no classes and no labels, so it is ready for the labeling steps [below](#label-the-merged-episode-with-camera-photos).
+
+On its Ecosystem page, click **Get project**, choose the team and the workspace, and click **Run**. The project appears in the workspace when the task finishes.
+
 ## Import a multi-lidar recording step by step
 
 | You provide | You get |
@@ -163,6 +182,8 @@ All three flags are off by default. `time_unit` is the unit of every time in the
 [Create a project](../../data-organization/project-dataset/create.md) of type **Point Cloud Episodes** and click **Import Data**. In **Quick Auto Import**, drag and drop the recording folder or an archive of it (`.zip`, `.tar`, `.tar.gz`). One upload can hold several recordings, each in its own folder with its own `calibration.json`.
 
 For a large recording, upload it to Team Files first and run [Auto Import](https://ecosystem.supervisely.com/apps/main-import) on the folder: see [Import using Team Files](../../data-organization/import/import/Import-Team-Files.md).
+
+Data kept in a cloud bucket (AWS S3, Azure Blob Storage, Google Cloud Storage or another S3-compatible storage) is imported straight from the bucket once the storage is connected to your team, without downloading it first: see [Import from Cloud](../../data-organization/import/import/import-from-cloud.md).
 {% endstep %}
 
 {% step %}
@@ -184,10 +205,19 @@ Open the episode in the [3D Point Cloud and Episodes](../../labeling/3D-Point-Cl
 
 <figure><img src="../../.gitbook/assets/use-cases/multi-lidar-fusion/multi-lidar-driver-view-rgb.jpg" alt="Close view of a merged frame in RGB mode from the driver's position: the road with its yellow center line, cars ahead and a bridge across the street, all in the colors taken from the cameras."><figcaption><p>A merged frame in RGB mode: road markings, cars and the bridge ahead in their camera colors.</p></figcaption></figure>
 
-- **See the colors.** Open **Settings**, find **Color Mode** under **Cloud Points** and choose **RGB**. See [Transferring Colors from Photo Context to 3D Point Clouds](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#transferring-colors-from-photo-context-to-3d-point-clouds) for the other modes.
-- **Check an object in the photo.** In a camera's menu (**⋯**) in the photo context panel, choose **Move to camera position** to look at the cloud from that camera.
-- **Label once per moment.** Place a cuboid on the merged cloud instead of once per lidar, and follow it across frames with [3D Cuboid Tracking](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#3d-cuboid-tracking). Objects drawn on a photo can become 3D objects: see [2D to 3D Projection](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#2d-to-3d-projection).
+- **See the colors.** The points open in the colors the import took from the cameras. The **Color** chip in the Perspective header switches them to **Height**, **Distance** or **Cameras**. In **Cameras** mode the cloud is colored live from the photos: in the **Cameras** menu (**Shift+C**), on its **Colors** tab, pick one camera, several or all of them. See [Transferring Colors from Photo Context to 3D Point Clouds](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#transferring-colors-from-photo-context-to-3d-point-clouds) for more.
+- **Choose the photos.** The **Cameras** menu also sets which camera photos are shown next to the cloud and how they are laid out, for example the front-left, front and front-right photos as a strip under the cloud.
+- **Check an object in the photo.** In a photo's **More controls** menu (**⋯**), choose **Move to camera position** to look at the cloud from that camera, so the points and the photo line up.
+- **Label once per moment.** Place one cuboid per object on the merged cloud instead of one per lidar that sees it: see [Place cuboids and track them](#place-cuboids-and-track-them).
 - **Split the work.** Assign episodes to annotators and reviewers with [labeling jobs](../../labeling/jobs/README.md).
+
+## Place cuboids and track them
+
+- **Fit a box with one click.** With the **Cuboid** tool (**3**), click an object: the tool takes the connected points under the cursor, leaves out the ground and sizes the box to them. This fit is geometric, not AI.
+- **Or let the AI place it.** The [3D AI Assistant](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#3d-ai-assistant) is class-agnostic and needs no training on your data. With its [Smart tool](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#interactive-3d-object-detection-with-smart-tool), circle an object and the model places a cuboid around it.
+- **Correct what the tool got wrong.** Select the box with the **Select** tool and press **F** to frame it. Drag the arrow on a face to move that face in or out, and press **End** to drop the box onto the ground under it. **G**, **R** and **T** move, turn and scale a selected box from the keyboard.
+- **Track it through the drive.** **AI Track** carries the cuboid into the next frames: it registers neighboring point clouds to find how the object moved, so it needs no training ([3D Cuboid Tracking](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#3d-cuboid-tracking)). The arrow next to **AI Track** sets how many frames to track, and the object's lane on the timeline shows how far it went. With no object selected, it tracks every object in the frame. Check the result and fix a box where it drifted.
+- **From 2D to 3D.** Objects drawn on a camera photo can become 3D objects in the cloud: see [2D to 3D Projection](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#2d-to-3d-projection).
 
 ## The example drive on this page
 
@@ -215,8 +245,11 @@ Simulated with CARLA (carla.org), MIT/CC-BY.
 - **One 360° point cloud per moment**: `merge_lidars` turns several lidars into one episode, one merged frame per spin of the reference lidar, with the vehicle's motion compensated.
 - **One ground instead of two**: `refine_calibration` fits each lidar's mount from the data and reports the correction; in the example it found the three offsets put into the calibration on purpose and brought every lidar to 92–95% of its points within 5 cm of the others.
 - **Real colors without leaks**: `colorize_from_cameras` colors points from the cameras with a depth test; unseen points stay intensity gray.
-- **Camera photos on every frame**, with their matrices, for 2D–3D labeling.
+- **Camera photos on every frame**, with their matrices, for 2D–3D labeling, and the cloud colored live from one, several or all cameras in the labeling tool.
+- **Cuboids in one click, tracked with AI Track** through the frames, no training needed.
 - You upload the recording with one `calibration.json` and choose the flags, all off by default; **Auto Import** does the rest in a **Point Cloud Episodes** project.
+
+Next steps: try it on the [sample project](#try-it-on-the-sample-project), split labeling and review across a team with [labeling jobs](../../labeling/jobs/README.md), [export](../../data-organization/import/export/export.md) the episodes, [train a model](../../getting-started/how-to-train-models.md) on them, or script the import with the [Python SDK](https://developer.supervisely.com/getting-started/python-sdk-tutorials/point-clouds/multi-lidar).
 
 <details>
 
