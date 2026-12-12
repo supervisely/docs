@@ -73,6 +73,10 @@ To create a hole in a polygon, hold `SHIFT` and click to define it. You can then
 
 To keep a new polygon from overlapping the objects already on the image, turn on clipping with its button in the toolbar or press `ALT + C`. A new polygon is then cut where it would cross an existing polygon, so it ends exactly at the neighbor's edge. Use it for objects that should only touch, such as a lawn and a driveway.
 
+**Fill an empty area between polygons**
+
+To label the space left between objects you have already drawn, choose **Fill** in the polygon toolbar or press `ALT + L`, then click inside the empty area. A polygon of the selected class is created that covers the area exactly, up to the edges of the visible polygons around it and the image border. Polygons inside the area become holes in it, and gaps between neighbors narrower than 2 pixels count as closed, so the fill does not leak through them. Clicking on an existing polygon fills nothing. Press `ALT + L` again to go back to drawing.
+
 <div>
 
 <figure><img src="../../.gitbook/assets/edit-outlines.gif" alt=""><figcaption></figcaption></figure>
@@ -129,6 +133,10 @@ Learn more about the advanced capabilities of the Polygon tool and its effective
 | Clip new polygons against existing polygons |
 | ------------------------------------------- |
 | Alt + C                                     |
+
+| Fill an empty area between polygons |
+| ----------------------------------- |
+| Alt + L, then click the area        |
 
 
 
