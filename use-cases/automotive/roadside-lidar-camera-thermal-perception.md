@@ -14,15 +14,15 @@ description: >-
   thermal photo context, day and night, from a one-click sample project.
 ---
 
-# Roadside LiDAR, Camera and Thermal Annotation with Tracking
+# Roadside Lidar Annotation with RGB and Thermal Cameras
 
 ## Roadside perception at intersections
 
 Here is an example of an intersection seen from a roadside sensor mast above the street: one lidar point cloud per frame, merged from an Ouster OS1-64 and a RoboSense Bpearl, with trams, cars and pedestrians labeled as 3D cuboids, and the RGB camera image of the same moment beside it. The data is a day and a night recording from [R-LiViT](https://arxiv.org/abs/2503.17122), a dataset recorded at three German intersections.
 
-Watch the cloud from the mast, then the tram tracks from above, then the same cuboids drawn on the RGB camera image:
+The day recording plays from the mast's point of view, at the speed it was labeled, with every road user in its cuboid:
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/mast-view-tour.gif" alt="An intersection in the 3D point cloud episodes editor, seen from a roadside sensor mast: the lidar cloud with cuboids on trams, cars and pedestrians, a top view of the tram tracks, and the RGB camera image with the same cuboids projected on it."><figcaption><p>The intersection from the mast: lidar cuboids in 3D and on the RGB camera image.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/mast-view-tour.gif" alt="The day episode playing in the 3D point cloud episodes editor, seen from the roadside sensor mast: a tram, cars and pedestrians move through the intersection, each inside its cuboid."><figcaption><p>The intersection from the mast: trams, cars and pedestrians moving in their cuboids.</p></figcaption></figure>
 
 Sensors mounted on the infrastructure see an intersection from above, past the occlusions a single car has. This data is used for:
 
@@ -79,41 +79,41 @@ The [3D Point Cloud and Episodes](../../labeling/3D-Point-Clouds/3D-point-cloud-
 * the switch that hides the tags drawn next to the objects, to clear a crowded scene;
 * the **Objects & Tags** panel, where each object is a bar on the timeline of the episode.
 
-Watch the views open, the point size go up, the tag labels disappear, and the timeline bars:
+The views open, the point size goes from 1 to 3, the track ID labels are hidden, and the timeline shows one bar per object:
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/editor-tour.gif" alt="The episodes editor on the day episode: the Top, Side and Front views open beside the Perspective view, the point size goes from 1 to 4, the track ID labels are hidden, and the Objects and Tags panel shows one timeline bar per object."><figcaption><p>The views, the point size, the tag labels and the objects timeline.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/editor-tour.gif" alt="The episodes editor on the day episode: the Top, Side and Front views open beside the Perspective view, the point size goes from 1 to 3, the track ID labels are hidden, and the Objects and Tags panel shows one timeline bar per object."><figcaption><p>The views, the point size, the tag labels and the objects timeline.</p></figcaption></figure>
 
 ### RGB and thermal photo context
 
-Each cuboid is projected onto every camera image through the lidar-to-camera calibration. The **Cameras** panel (**Shift + C**) lists the cameras of the episode; a click on a camera shows or hides its view, and the layout puts the views beside the 3D view. With the thermal camera added, the same cuboids sit on the RGB image and on the thermal image of frame 80:
+Each cuboid is projected onto every camera image through the lidar-to-camera calibration. The **Cameras** panel (**Shift + C**) lists the cameras of the episode; a click on a camera shows or hides its view, **All 2** shows both, and **Side strip** puts them beside the 3D view. Here the 3D view is seen from the RGB camera's position (**Move to camera position** in the photo's **⋯** menu), and the episode steps through frames 60 to 96, the frames that carry photos: the same cuboids sit on the lidar points, on the RGB image and on the thermal image.
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/rgb-thermal-context.gif" alt="Frame 80 of the day episode: the RGB camera image with the cuboids projected, then the Cameras panel opened with Shift+C, the thermal camera added as a second view, and both images showing the same cuboids."><figcaption><p>The RGB camera, then the thermal camera added as a second view: the same cuboids on both.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/rgb-thermal-context.gif" alt="Frames 60 to 96 of the day episode: the lidar cloud seen from the RGB camera position, with the thermal image above and the RGB image below, the same cuboids on trams, cars and pedestrians in all three."><figcaption><p>The same cuboids on the lidar points, the thermal image and the RGB image, frame after frame.</p></figcaption></figure>
 
 ### One road user, one track ID
 
-An episode keeps each object's identity across frames. In the **Browse** list of the Objects & Tags panel, objects can be searched by ID, class or tag. **Alt + Enter** plays the selected object's frames, from its first to its last, and the camera follows it; **,** and **.** step one frame back or forward. Here a tram and then a pedestrian are played, and the pedestrian keeps its `track_id` from frame to frame:
+An episode keeps each object's identity across frames. In the **Browse** list of the Objects & Tags panel, objects can be searched by ID, class or tag. **Alt + Enter** plays the selected object's frames, from its first to its last, and the camera follows it; **,** and **.** step one frame back or forward. Seen from above, the episode plays from frame 40, and each cuboid keeps its `track_id` label as the trams, cars and pedestrians move:
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/track-through-frames.gif" alt="A tram selected in the Browse list and played with Alt+Enter while the camera follows it, then a pedestrian selected and played, stepped back frame by frame, with its track_id tag shown in the object's panel."><figcaption><p>A tram and a pedestrian followed through the episode by their track IDs.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/track-through-frames.gif" alt="The day episode from above, playing from frame 40: trams, cars and pedestrians move through the intersection, each cuboid with its track_id label."><figcaption><p>Every road user keeps its track ID while the episode plays.</p></figcaption></figure>
 
 ### The same job at night
 
-The night episode has the same structure, and a thermal camera helps find pedestrians even in the dark ([Hwang et al., 2015](https://openaccess.thecvf.com/content_cvpr_2015/html/Hwang_Multispectral_Pedestrian_Detection_2015_CVPR_paper.html)). With **All 2** in the Cameras panel, the RGB and the thermal view of frame 22 are side by side, with the cuboids projected on both:
+The night episode has the same structure, and a thermal camera helps find pedestrians even in the dark ([Hwang et al., 2015](https://openaccess.thecvf.com/content_cvpr_2015/html/Hwang_Multispectral_Pedestrian_Detection_2015_CVPR_paper.html)). Seen from the RGB camera's position, frames 6 to 46 step by with the thermal and the RGB image beside the cloud, the cuboids projected on all three:
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/night-scene.gif" alt="Frame 22 of the night episode: the lidar cloud of the intersection, then the Cameras panel with both cameras shown, and the RGB and thermal images side by side with a car's cuboid projected on both."><figcaption><p>The night episode with the RGB and the thermal camera side by side.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/night-scene.gif" alt="Frames 6 to 46 of the night episode: the lidar cloud seen from the RGB camera position, with the thermal image above and the RGB image below, and the pedestrians' and a motorcycle's cuboids on all three."><figcaption><p>The night episode: lidar, thermal and RGB, with the same cuboids.</p></figcaption></figure>
 
 ## AI-placed and AI-tracked cuboids
 
 The [3D AI Assistant](../../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#3d-ai-assistant) runs as an app on an agent and is class-agnostic: it works with any object, whatever its shape and point density. To show it, one pedestrian's track was removed from a copy of the day episode, so that pedestrian is unlabeled.
 
-**Smart Lasso 3D Object Detection**, in the **AI Track** menu, places a cuboid around the points inside a circle: choose the class (Pedestrian), draw a circle around the road user, and the cuboid appears, in 3D and on the RGB camera image:
+**Smart Lasso 3D Object Detection**, in the **AI Track** menu, places a cuboid around the points inside a circle: choose the class in the tool's bar (Pedestrian), draw a circle around the road user, and the cuboid appears in 3D and on the RGB camera image:
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/ai-place-cuboid.gif" alt="The Pedestrian class chosen, Smart Lasso 3D Object Detection opened from the AI Track menu, a circle drawn around an unlabeled pedestrian's points, and a new cuboid placed on them, also shown on the RGB camera image."><figcaption><p>Smart Lasso 3D places a cuboid on an unlabeled pedestrian.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/ai-place-cuboid.gif" alt="Smart Lasso 3D Object Detection opened from the AI Track menu, the Pedestrian class chosen in the tool's bar, a circle drawn around an unlabeled pedestrian's points, and a new cuboid placed on them, also shown on the RGB camera image."><figcaption><p>Smart Lasso 3D places a cuboid on an unlabeled pedestrian.</p></figcaption></figure>
 
-**Cuboid Tracking** (**Shift + T**) carries the selected cuboid to the next frames with the deployed model, so a track does not have to be placed frame by frame. Here it tracks the new cuboid 20 frames forward, and the frames are stepped through afterwards. The tracking wait is sped up in the clip:
+**Cuboid Tracking** (**Shift + T**) carries the selected cuboid to the next frames with the deployed model, so a track does not have to be placed frame by frame. Here it tracks the new cuboid 20 frames forward, and the episode then plays from frame 56 with the cuboid on the pedestrian. The tracking took about 40 seconds, which is cut from the clip:
 
-<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/ai-track.gif" alt="The AI Track menu with Cuboid Tracking set to 20 frames forward and the 3D AI assistant model, AI Track Object started on the new cuboid, then the next 20 frames stepped through with the cuboid on the pedestrian in each."><figcaption><p>Cuboid Tracking carries the new cuboid through the next 20 frames.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/ai-track.gif" alt="The AI Track menu with Cuboid Tracking set to 20 frames forward with the 3D AI assistant model, then the episode playing from frame 56 with the new cuboid following the pedestrian, in 3D and on the RGB camera image."><figcaption><p>Cuboid Tracking carries the new cuboid through the next 20 frames.</p></figcaption></figure>
 
-The AI does the bulk, and a person corrects it. In this recording the lasso took in the points of a pole next to the pedestrian, so the cuboid came out 3.63 m tall and stayed that tall through the tracked frames. On frame 76 the top edge is dragged down in the **Side** view to 1.68 m, and the result is checked on the RGB camera image:
+The AI does the bulk, and a person corrects it. A circle that takes in more than the road user gives a cuboid that is too big: in another take of the same pedestrian, the lasso took in the points of a pole next to them, and the cuboid came out 3.63 m tall through all the tracked frames. On frame 76 the top edge is dragged down in the **Side** view to 1.68 m, and the result is checked on the RGB camera image:
 
 <figure><img src="../../.gitbook/assets/use-cases/roadside-lidar-camera-thermal-perception/adjust-cuboid.gif" alt="Frame 76: the tracked cuboid selected, 3.63 m tall in the Side and Front views; its top edge dragged down in the Side view to 1.68 m; the corrected cuboid on the RGB camera image."><figcaption><p>A person fixes the height the AI got wrong, in the Side view.</p></figcaption></figure>
 
