@@ -239,6 +239,7 @@
 * [Automotive](use-cases/automotive/README.md)
   * [Automotive Bolt Annotation](use-cases/automotive/automotive-bolt-annotation.md)
   * [Multi-Lidar Fusion](use-cases/automotive/multi-lidar-fusion.md)
+  * [Roadside LiDAR, Camera and Thermal](use-cases/automotive/roadside-lidar-camera-thermal-perception.md)
 * [Agriculture](use-cases/agriculture/README.md)
   * [Wheat Head Segmentation](use-cases/agriculture/wheat-head-segmentation.md)
 * [Annotation Services](use-cases/annotation-services/README.md)
