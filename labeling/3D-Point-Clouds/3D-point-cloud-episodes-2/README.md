@@ -195,7 +195,7 @@ While the outline is being drawn, move the depth band with these keys or with th
 
 The layer keys work only while an outline is being drawn, so the brackets never step the timeline at the same time. Every key can be rebound in the **Hotkeys** dialog.
 
-{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-ead240e730da47a3e0754f024b54e8691738c538%2Fpoint-cloud-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-864f6a04e845f5a76f50da5bf084da753b0b04b9%2Fpoint-cloud-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
 A crate, a barrel and a cabinet stand one behind the other, and the Pen outline covers all three: watch the preview and the result take only the crate, the first depth layer, while the orbit at the end shows the barrel and the cabinet behind it still unlabeled.
 {% endembed %}
 
