@@ -195,6 +195,8 @@ While the outline is being drawn, move the depth band with these keys or with th
 
 The layer keys work only while an outline is being drawn, so the brackets never step the timeline at the same time. Every key can be rebound in the **Hotkeys** dialog.
 
+<figure><img src="../../../.gitbook/assets/3d-pc-episode/3d-pc-pen-first-layer.gif" alt="In a 2.09-billion-point building scan, the Point Cloud Pen outlines the front of a vertical pipe; the hint at the bottom of the view reads Depth: layer 1 of 2 (0.8–1.7 m), Enter closes the outline, and an orbit around the new pipe object shows its points on the front of the pipe"><figcaption><p>Outline the front of a pipe, close it with <code>Enter</code>, and orbit around the new object: the hint at the bottom shows the depth band (layer 1 of 2), and the wall behind the pipe is not taken.</p></figcaption></figure>
+
 #### Inside / Outside
 
 The **Inside / Outside** button in the tool options picks the side of the outline a stroke takes; `I` flips it for the outline being drawn.
@@ -221,6 +223,8 @@ The draw mode decides what happens to points that other objects already hold. Se
 #### Hidden objects keep their points
 
 A hidden object (an object, figure or class whose eye is off) never loses its points to a Pen or 3D Brush stroke, even in **Overwrite** mode: you cannot see what the stroke would paint over, so in **Unlabeled only** and **Overwrite** the stroke skips those points and they stay with the hidden object (**Overlay** never removes points from other objects). Under the Pen outline or the brush disc, the points of hidden objects are drawn dimmed, so you can see which points the stroke will skip. The first time a stroke skips such points, a short hint, _Points of hidden objects are kept_, appears next to the cursor.
+
+<figure><img src="../../../.gitbook/assets/3d-pc-episode/3d-pc-pen-hidden-objects-kept.webp" alt="The pipe class is hidden in the Objects panel, grouped by class, with its eye crossed out and the label 1 · hidden; a new Point Cloud Pen outline over the pipe shows the hidden object's points dimmed gray inside the blue preview"><figcaption><p>The <strong>pipe</strong> class is hidden. Under a new Pen outline, its points are drawn dimmed: the stroke will skip them.</p></figcaption></figure>
 
 ### 3D Brush
 
@@ -442,6 +446,8 @@ A scene with hundreds of objects is easier to review when the list is grouped. C
 In the same menu, **Show empty classes** adds a header for classes with no objects, **Order groups** sorts the groups by object count or by class order, and **Expand all** / **Collapse all** open or close every group. The choice is kept for the project.
 
 A group row has the same buttons and menu as an object row and acts on all objects of the group, for example, hide a whole class or the color of its objects on their points.
+
+<figure><img src="../../../.gitbook/assets/3d-pc-episode/3d-pc-objects-group-hide.gif" alt="Grouping the Objects panel by Class into Work area and pipe, hiding the pipe class with the eye of its group row, which stays crossed out, then drawing a Point Cloud Pen outline over the hidden pipe, whose points are shown dimmed"><figcaption><p>Group the objects by class, hide the <strong>pipe</strong> class from its group row, and draw a Pen outline over it: the hidden points stay dimmed and are not taken.</p></figcaption></figure>
 
 ### Visibility and Color Toggles
 

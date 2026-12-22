@@ -136,6 +136,8 @@ Use **Split into work units** to automatically divide a large scan into areas th
 
 You can also create the area jobs from the [labeling job](../labeling/jobs/README.md) form: select **Split by areas: one job per area of the point clouds**, pick the area classes and check the areas. The form makes one job per checked area, of its point cloud alone and locked to the area, and the area classes are read-only in the jobs.
 
+<figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/split-by-areas-job-form.png" alt="The Data to annotate section of the labeling job form with Split by areas: one job per area of the point clouds selected, the Work area class picked, eight areas checked from Zone 1 to Mezzanine Zone 4 with 296 to 689 million points each, and the note 8 jobs, one per checked area"><figcaption><p><strong>Split by areas</strong> in the job form: eight checked work areas of the scan make eight jobs.</p></figcaption></figure>
+
 ### Who sees which objects in an area job
 
 The job's **Labeler sees figures** setting also applies to jobs made for an area:
@@ -161,9 +163,13 @@ Select the target class and mark the structure with the [Point Cloud Pen](../lab
 
 In a dense scan, structures stand in front of each other. The Pen takes only the **first depth layer** of points inside the outline, so outlining a rack upright does not also take the wall behind it. While the outline is open, `[` `]` and `,` `.` move the depth band, `\` takes every layer, and `I` takes what lies outside the outline instead. See [Depth layers](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#depth-layers) for details.
 
+<figure><img src="../.gitbook/assets/3d-pc-episode/3d-pc-pen-first-layer.gif" alt="The Point Cloud Pen outlines the front of a vertical pipe in the 2.09-billion-point scan; the hint reads Depth: layer 1 of 2 (0.8–1.7 m), Enter closes the outline, and an orbit shows the labeled points on the front of the pipe"><figcaption><p>The Pen takes the first depth layer: the front of the pipe, not the wall behind it.</p></figcaption></figure>
+
 {% hint style="info" %}
-One outline reads at most 8 million points. In a very large scan, limit it with an [Area of Interest](#isolate-the-structure-with-area-of-interest) or draw a smaller outline. The [3D Brush](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#id-3d-brush) works on point clouds loaded whole, so use the Pen on streamed scans.
+One outline reads at most 8 million points. In a very large scan, draw a smaller outline, limit it with an [Area of Interest](#isolate-the-structure-with-area-of-interest), or select the structure's object first to narrow the depth. The [3D Brush](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#id-3d-brush) works on point clouds loaded whole, so use the Pen on streamed scans.
 {% endhint %}
+
+<figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/pen-outline-8m-limit.webp" alt="A Point Cloud Pen outline over a pipe with the whole depth of the view; a warning says the outline crosses parts of the point cloud that hold 18.0 million points, more than one outline reads (8.0 million), and suggests a smaller outline, the area of interest, or selecting the object to narrow the depth"><figcaption><p>An outline through the whole depth of the room crosses 18 million points: the editor applies nothing and says how to narrow it.</p></figcaption></figure>
 
 To keep a neighboring structure from losing its points while you label next to it, hide it with its eye in the **Objects** panel: the Pen never takes points from hidden objects, even in **Overwrite** mode.
 
