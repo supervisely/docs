@@ -193,7 +193,7 @@ Save the selection as a single octree annotation (`point_cloud_octree`). You can
 
 <summary>Download the clips (MP4)</summary>
 
-{% file src="../.gitbook/assets/3d-pc-episode/3d-pc-pen-depth-layers.mp4" %}
+{% file src="../.gitbook/assets/3d-pc-episode/point-cloud-pen-depth-layers.mp4" %}
 Point Cloud Pen depth layers: only the first layer inside the outline is taken.
 {% endfile %}
 
