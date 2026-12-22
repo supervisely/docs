@@ -226,7 +226,7 @@ The draw mode decides what happens to points that other objects already hold. Se
 
 A hidden object (an object, figure or class whose eye is off) never loses its points to a Pen or 3D Brush stroke, even in **Overwrite** mode: you cannot see what the stroke would paint over, so in **Unlabeled only** and **Overwrite** the stroke skips those points and they stay with the hidden object (**Overlay** never removes points from other objects). Under the Pen outline or the brush disc, the points of hidden objects are drawn dimmed, so you can see which points the stroke will skip. The first time a stroke skips such points, a short hint, _Points of hidden objects are kept_, appears next to the cursor.
 
-{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-7dd12fad87d24394ec7c35a019d962b5d9dcdae1%2Fpoint-cloud-pen-hidden-objects-kept.mp4?alt=media&autoplay=1&loop=1" %}
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-1931b1eb1aa171f5443f31041a5916cc2d5c6b6e%2Fpoint-cloud-pen-hidden-objects-kept.mp4?alt=media&autoplay=1&loop=1" %}
 The yellow barrel is hidden, an Overwrite outline for the cyan cabinet goes over it, and when the barrel is shown again it still holds all its points: the cabinet took only the points around and behind it.
 {% endembed %}
 
