@@ -172,6 +172,104 @@ As a **creation** tool - to define and create a new object.
 
 This combined freeform and polygon approach makes the **Point Cloud Pen** tool especially useful for refining segmentations, fixing noisy detections, or manually annotating small or complex areas within a scene. Switch between modes depending on whether you need quick coverage or precise boundary control.
 
+**Closing and cancelling an outline:**
+
+* `Enter` closes the outline with a straight line to its first point (three points or more). `Space` closes it as well.
+* `Esc` drops the outline being drawn.
+* `Backspace` takes back the last point of the outline.
+* Hold `Shift` to remove points from the selected object instead of adding them.
+* Double-click a point to select the object under it, grown over the points connected to it.
+
+#### Depth layers
+
+The Pen does not take every point inside an outline through the whole depth of the view. It splits the points inside the outline into **depth layers** along the view and adds only the **first layer** by default, so outlining a rack upright or a column does not also take the wall behind it. A live preview shows exactly which points the outline will take, and the bottom edge of the view shows the current depth band. A remove (`Shift`) takes the selected object's points through the whole depth.
+
+While the outline is being drawn, move the depth band with these keys or with the mouse wheel:
+
+| Key | What it does |
+| --- | --- |
+| `[` / `]` | Moves the back of the depth band a layer nearer / deeper |
+| `,` / `.` | Moves the front of the depth band a layer nearer / deeper |
+| `\` | Takes every depth layer inside the outline, or goes back to the layers. The choice stays for the next outlines |
+| `I` | Takes what lies outside the outline instead (see [Inside / Outside](#inside-outside)) |
+
+The layer keys work only while an outline is being drawn, so the brackets never step the timeline at the same time. Every key can be rebound in the **Hotkeys** dialog.
+
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-864f6a04e845f5a76f50da5bf084da753b0b04b9%2Fpoint-cloud-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
+A crate, a barrel and a cabinet stand one behind the other, and the Pen outline covers all three: watch the preview and the result take only the crate, the first depth layer, while the orbit at the end shows the barrel and the cabinet behind it still unlabeled.
+{% endembed %}
+
+#### Inside / Outside
+
+The **Inside / Outside** button in the tool options picks the side of the outline a stroke takes; `I` flips it for the outline being drawn.
+
+* **Inside** (default) - the outline takes what lies inside it.
+* **Outside** - an add takes the points around the outline on its layers, and a remove keeps the inside of the selected object and removes the rest.
+
+The preview shows what the outline will take before you close it.
+
+#### Draw modes and Visible only
+
+The draw mode decides what happens to points that other objects already hold. Set it in the tool options, or hold its key as the outline closes:
+
+| Draw mode | What it does |
+| --- | --- |
+| **Unlabeled only** (default) | Takes only points that no other object holds |
+| **Overwrite** (hold `Alt`) | Takes any point; other objects lose the points the outline takes |
+| **Overlay** | Adds the points; other objects keep theirs |
+
+**Unlabeled only** and **Overlay** have no key by default; you can assign one from the draw mode picker or the **Hotkeys** dialog.
+
+**Visible only** in the tool options makes the outline select only the points the view shows in front, instead of every point inside it through depth.
+
+#### Hidden objects keep their points
+
+A hidden object (an object, figure or class whose eye is off) never loses its points to a Pen or 3D Brush stroke, even in **Overwrite** mode: you cannot see what the stroke would paint over, so in **Unlabeled only** and **Overwrite** the stroke skips those points and they stay with the hidden object (**Overlay** never removes points from other objects). Under the Pen outline or the brush disc, the points of hidden objects are drawn dimmed, so you can see which points the stroke will skip. The first time a stroke skips such points, a short hint, _Points of hidden objects are kept_, appears next to the cursor.
+
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-1931b1eb1aa171f5443f31041a5916cc2d5c6b6e%2Fpoint-cloud-pen-hidden-objects-kept.mp4?alt=media&autoplay=1&loop=1" %}
+The yellow barrel is hidden, an Overwrite outline for the cyan cabinet goes over it, and when the barrel is shown again it still holds all its points: the cabinet took only the points around and behind it.
+{% endembed %}
+
+### 3D Brush
+
+The **3D Brush** (the Brush tool of the point cloud toolbar, key `7`) paints points into the selected segmentation with a disc that follows the cursor.
+
+* **Drag** to paint. Hold `Shift` to erase points from the selected object.
+* The disc takes only the **first depth layer** of points under it, and while you drag it keeps to the layer it painted last, so a stroke down a rack upright never paints the wall behind it.
+* Before you press, the points the disc would take are shown in the class color (red while erasing).
+* `[` and `]` make the brush smaller and larger. The size is the disc's diameter: in screen pixels with **Use zoom independent brush size** on, or in centimeters of the cloud when it is off.
+* The brush uses the same draw modes as the Pen: **Unlabeled only** (default), **Overwrite** (hold `Alt`) and **Overlay**. Each press is one undo step.
+
+{% hint style="info" %}
+The 3D Brush works on point clouds that are loaded whole. For streamed (octree) clouds, use the [Point Cloud Pen](#id-3d-point-cloud-pen).
+{% endhint %}
+
+### Scissors: Cut a Segmentation into Pieces
+
+The **Scissors Tool** (`Alt` + `S`) cuts a point cloud segmentation: select a segmentation object, then draw an outline over it in a 3D view. The selected object's points inside the outline become an object of their own, of the same class and with the original's tags.
+
+After the cut, a bar next to the cut piece offers what to do with it:
+
+| Button | What it does |
+| --- | --- |
+| **New object** | Keeps the piece as a separate object (default) |
+| **Keep together** | Keeps the piece in the original object |
+| **Into…** (`I`) | Adds the piece to an object you click |
+| **Class** | Changes the class of the piece |
+| **Discard** | Deletes the piece |
+| **Next piece** (`Tab`) | Acts on the next piece alone |
+
+The cut and the choice are one undo step. If you ignore the bar, the pieces stay as they are. Cuboids, points and lines cannot be cut. On camera photos, the same tool cuts 2D polygons and masks.
+
+### Merge Objects
+
+To join several segmentations into one, select them with the **Select** tool (`Ctrl` or `Shift` + click, or in the objects list), then right-click and choose **Merge into** followed by the class name (for example, **Merge into Column**), or press `Shift` + `M`.
+
+* The points of the selected segmentations are combined into the target figure (the one you right-clicked, or the current one). It keeps its object, class and tags; the other objects are removed.
+* If the selected figures have different classes, the tool asks which class to keep (**Choose a class…**).
+* The whole merge is one undo step.
+* Cuboids cannot be merged.
+
 ### 3D Cuboid Tracking
 
 The **3D Cuboid Tracking** tool allows you to automatically propagate annotations from one frame to the next. You can choose to track:
@@ -334,6 +432,33 @@ To change the class of a selected object:
 2. Select the object in any of the view panels.
 3. In the **Definition panel**, in the row of the selected class, click the mini-icon with two arrows to change the class.
 
+## Objects Panel
+
+In the 3D Point Cloud tool, **Definitions** is a tab next to **Objects** in the sidebar (**Objects | Definitions**).
+
+### Group Objects
+
+A scene with hundreds of objects is easier to review when the list is grouped. Click **Group** at the top of the **Objects** panel and choose **Group objects by**:
+
+* **None** - a flat list
+* **Class**
+* **Tag** - choose the tag whose values become the groups
+* **Shape**
+* **Author**
+* **Review status** - when the objects have a review status
+
+In the same menu, **Show empty classes** adds a header for classes with no objects, **Order groups** sorts the groups by object count or by class order, and **Expand all** / **Collapse all** open or close every group. The choice is kept for the project.
+
+A group row has the same buttons and menu as an object row and acts on all objects of the group, for example, hide a whole class or the color of its objects on their points.
+
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-942033031e2a2900707b8ce03b36ed8fbc0cd308%2Fpoint-cloud-objects-group-hide.mp4?alt=media&autoplay=1&loop=1" %}
+The Objects panel grouped by Class, then the barrel class hidden with the eye of its group row: both barrels disappear from the view.
+{% endembed %}
+
+### Visibility and Color Toggles
+
+The eye (visibility) and color-on-points buttons of a row appear on hover while they are in their default state. Once you turn one off, it stays visible, dimmed and crossed out, so you can see at a glance which objects or classes are hidden and turn them back on without hovering over every row.
+
 ## Settings Panel
 
 In addition to repositioning view panels, the Settings panel provides advanced customization options - such as adjusting cuboid thickness, customizing class appearance, controlling point cloud display settings, toggling object IDs, and more.
@@ -391,6 +516,15 @@ Additionally, navigation inside the **Perspective Viewport** is also available u
     * **Right mouse button** - pan.
     * **Left mouse button** - rotate.
     * **Mouse scroll** - zoom.
+
+**With any tool active** (Pen, 3D Brush, Cuboid, Smart 3D Lasso and others), in the **Perspective** view:
+
+* `Ctrl` + left drag orbits the camera. The drag never draws, so it leaves no stroke and no undo step. A `Ctrl` + click without a drag still goes to the tool.
+* A middle mouse button drag orbits the camera around the selected object.
+
+Both can be rebound in the **Hotkeys** dialog.
+
+**Zooming into a surface:** when you scroll the mouse wheel into the cloud, the camera stops just past the point under the cursor instead of flying on through the cloud, and scrolling back zooms out right away.
 
 To rotate the camera around a selected object instead of the scene, see [Orbit Around the Selected Object](#orbit-around-the-selected-object).
 
@@ -507,3 +641,21 @@ It offers a complete workspace for multi-modal annotation with high accuracy and
 * Legacy version has a static layout and lacks support for definitions, timeline, and 2D–3D synchronization.
 * Further development will focus solely on the new interface.
 {% endhint %}
+
+<details>
+
+<summary>Download the clips (MP4)</summary>
+
+{% file src="../../../.gitbook/assets/3d-pc-episode/point-cloud-pen-depth-layers.mp4" %}
+Point Cloud Pen depth layers: only the first layer inside the outline is taken.
+{% endfile %}
+
+{% file src="../../../.gitbook/assets/3d-pc-episode/point-cloud-pen-hidden-objects-kept.mp4" %}
+A hidden object keeps its points under an Overwrite outline.
+{% endfile %}
+
+{% file src="../../../.gitbook/assets/3d-pc-episode/point-cloud-objects-group-hide.mp4" %}
+Objects grouped by class, one class hidden from its group row.
+{% endfile %}
+
+</details>

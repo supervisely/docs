@@ -37,6 +37,10 @@ In the close-up below, the editor shows **budget-limited** at a manual budget of
 The point budget controls the detail streamed and drawn for the current view. Source points, saved annotations, and exported point counts are preserved.
 {% endhint %}
 
+### Points you have already loaded stay cached
+
+On top of the point budget, the editor keeps a cache of the points the views no longer need. The cache is as large as the point budget and holds at least 16 million points. When you pan back, orbit around the scene, or zoom out and in again, the points come from this cache instead of being downloaded again. In a [labeling job made for an area](#who-sees-which-objects-in-an-area-job), the area's points stay in the cache too, so zooming inside the area does not download them again while they fit.
+
 ## Switch between RGB and Intensity
 
 Open **Settings**, then use **Cloud points** ? **Color mode** to switch between **RGB** and **Intensity** when the scan includes both attributes.
@@ -130,6 +134,23 @@ Use **Split into work units** to automatically divide a large scan into areas th
 
 <figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/split-into-work-units.gif" alt="Reviewing automatically generated work units in the Areas panel, inspecting one zone in 3D, and creating labeling jobs for the areas."><figcaption><p>Review the generated work units and create labeling jobs from the Areas panel (2? speed, processing wait removed).</p></figcaption></figure>
 
+You can also create the area jobs from the [labeling job](../labeling/jobs/README.md) form: select **Split by areas: one job per area of the point clouds**, pick the area classes and check the areas. The form makes one job per checked area, of its point cloud alone and locked to the area, and the area classes are read-only in the jobs.
+
+<figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/split-by-areas-job-form.png" alt="The Data to annotate section of the labeling job form with Split by areas: one job per area of the point clouds selected, the Work area class picked, eight areas checked from Zone 1 to Mezzanine Zone 4 with 296 to 689 million points each, and the note 8 jobs, one per checked area"><figcaption><p><strong>Split by areas</strong> in the job form: eight checked work areas of the scan make eight jobs.</p></figcaption></figure>
+
+### Who sees which objects in an area job
+
+The job's **Labeler sees figures** setting also applies to jobs made for an area:
+
+| Labeler sees figures | What the labeler of an area job sees |
+| --- | --- |
+| **Only own (view, edit, remove)** (default) | Only their own objects, the area and the job's read-only area classes. Other labelers' objects are hidden and locked, but they keep their points: a Pen or 3D Brush stroke at the edge of the area never removes points from another labeler's object, even in **Overwrite** mode. |
+| **Edit only own (view, edit own, remove own)**, **Edit all objects (view, edit, remove own)** or **All (view, edit, remove)** | Everyone's objects, with the usual meaning of each option. |
+
+Jobs created from the **Areas** panel use **Only own**. The reviewer of an area job sees all objects.
+
+In an area job, the **Objects** panel lists only the segmentations that touch the job's area, so a labeler is not distracted by objects from other parts of the scan.
+
 ## Use AI assistance to label the scan
 
 In **Smart 3D Lasso**, draw a rough outline around an object and use **Smart Lasso 3D Object Detection** to create a cuboid or select the object's points. **Smart Auto-Fit** fits newly placed cuboids to detected objects.
@@ -139,6 +160,20 @@ For enterprise workflows, outline a rack row with **Rack row** and use the custo
 ## Select the structure's points
 
 Select the target class and mark the structure with the [Point Cloud Pen](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#3d-point-cloud-pen): single clicks place polygon points along straight edges, and click-and-drag paints over irregular areas. The same tool adds or removes points when the boundary needs correction.
+
+In a dense scan, structures stand in front of each other. The Pen takes only the **first depth layer** of points inside the outline, so outlining a rack upright does not also take the wall behind it. While the outline is open, `[` `]` and `,` `.` move the depth band, `\` takes every layer, and `I` takes what lies outside the outline instead. See [Depth layers](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#depth-layers) for details.
+
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-864f6a04e845f5a76f50da5bf084da753b0b04b9%2Fpoint-cloud-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
+In a small test scene, the Pen outline covers a crate and the barrel and cabinet behind it, and takes only the crate, the first depth layer: the orbit at the end shows the objects behind it still unlabeled.
+{% endembed %}
+
+{% hint style="info" %}
+One outline reads at most 8 million points. In a very large scan, draw a smaller outline, limit it with an [Area of Interest](#isolate-the-structure-with-area-of-interest), or select the structure's object first to narrow the depth. The [3D Brush](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#id-3d-brush) works on point clouds loaded whole, so use the Pen on streamed scans.
+{% endhint %}
+
+<figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/pen-outline-8m-limit.webp" alt="A Point Cloud Pen outline over a pipe with the whole depth of the view; a warning says the outline crosses parts of the point cloud that hold 18.0 million points, more than one outline reads (8.0 million), and suggests a smaller outline, the area of interest, or selecting the object to narrow the depth"><figcaption><p>An outline through the whole depth of the room crosses 18 million points: the editor applies nothing and says how to narrow it.</p></figcaption></figure>
+
+To keep a neighboring structure from losing its points while you label next to it, hide it with its eye in the **Objects** panel: the Pen never takes points from hidden objects, even in **Overwrite** mode.
 
 ### Select an object with Point Click
 
@@ -153,3 +188,13 @@ The photo context panel in the lower right shows the corresponding 2D image. Ann
 Save the selection as a single octree annotation (`point_cloud_octree`). You can review the entire component as one object and convert the annotation to regular point cloud geometry when a training script, BIM tool, or engineering pipeline needs that format.
 
 <figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/octree-wall-annotation.png" alt="A wall section highlighted in magenta as one octree annotation in the Supervisely point cloud editor; its box measures 4.72 by 2.10 by 0.44 meters in a scene of 2,090,815,411 points"><figcaption><p>One octree annotation holds a 4.72 × 2.10 m wall section in the 2.09-billion-point scene.</p></figcaption></figure>
+
+<details>
+
+<summary>Download the clips (MP4)</summary>
+
+{% file src="../.gitbook/assets/3d-pc-episode/point-cloud-pen-depth-layers.mp4" %}
+Point Cloud Pen depth layers: only the first layer inside the outline is taken.
+{% endfile %}
+
+</details>
