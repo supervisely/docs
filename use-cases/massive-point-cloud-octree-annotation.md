@@ -188,3 +188,13 @@ The photo context panel in the lower right shows the corresponding 2D image. Ann
 Save the selection as a single octree annotation (`point_cloud_octree`). You can review the entire component as one object and convert the annotation to regular point cloud geometry when a training script, BIM tool, or engineering pipeline needs that format.
 
 <figure><img src="../.gitbook/assets/use-cases/massive-point-cloud-octree/octree-wall-annotation.png" alt="A wall section highlighted in magenta as one octree annotation in the Supervisely point cloud editor; its box measures 4.72 by 2.10 by 0.44 meters in a scene of 2,090,815,411 points"><figcaption><p>One octree annotation holds a 4.72 × 2.10 m wall section in the 2.09-billion-point scene.</p></figcaption></figure>
+
+<details>
+
+<summary>Download the clips (MP4)</summary>
+
+{% file src="../.gitbook/assets/3d-pc-episode/3d-pc-pen-depth-layers.mp4" %}
+Point Cloud Pen depth layers: only the first layer inside the outline is taken.
+{% endfile %}
+
+</details>

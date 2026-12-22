@@ -641,3 +641,21 @@ It offers a complete workspace for multi-modal annotation with high accuracy and
 * Legacy version has a static layout and lacks support for definitions, timeline, and 2D–3D synchronization.
 * Further development will focus solely on the new interface.
 {% endhint %}
+
+<details>
+
+<summary>Download the clips (MP4)</summary>
+
+{% file src="../../../.gitbook/assets/3d-pc-episode/3d-pc-pen-depth-layers.mp4" %}
+Point Cloud Pen depth layers: only the first layer inside the outline is taken.
+{% endfile %}
+
+{% file src="../../../.gitbook/assets/3d-pc-episode/3d-pc-pen-hidden-objects-kept.mp4" %}
+A hidden object keeps its points under an Overwrite outline.
+{% endfile %}
+
+{% file src="../../../.gitbook/assets/3d-pc-episode/3d-pc-objects-group-hide.mp4" %}
+Objects grouped by class, one class hidden from its group row.
+{% endfile %}
+
+</details>
