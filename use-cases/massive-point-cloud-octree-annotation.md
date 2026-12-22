@@ -164,7 +164,7 @@ Select the target class and mark the structure with the [Point Cloud Pen](../lab
 In a dense scan, structures stand in front of each other. The Pen takes only the **first depth layer** of points inside the outline, so outlining a rack upright does not also take the wall behind it. While the outline is open, `[` `]` and `,` `.` move the depth band, `\` takes every layer, and `I` takes what lies outside the outline instead. See [Depth layers](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#depth-layers) for details.
 
 {% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-ead240e730da47a3e0754f024b54e8691738c538%2F3d-pc-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
-The Pen outline covers a crate and the barrel and cabinet behind it, and takes only the crate, the first depth layer: the orbit at the end shows the objects behind it still unlabeled.
+In a small test scene, the Pen outline covers a crate and the barrel and cabinet behind it, and takes only the crate, the first depth layer: the orbit at the end shows the objects behind it still unlabeled.
 {% endembed %}
 
 {% hint style="info" %}
