@@ -195,7 +195,7 @@ While the outline is being drawn, move the depth band with these keys or with th
 
 The layer keys work only while an outline is being drawn, so the brackets never step the timeline at the same time. Every key can be rebound in the **Hotkeys** dialog.
 
-{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-ead240e730da47a3e0754f024b54e8691738c538%2F3d-pc-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-ead240e730da47a3e0754f024b54e8691738c538%2Fpoint-cloud-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
 A crate, a barrel and a cabinet stand one behind the other, and the Pen outline covers all three: watch the preview and the result take only the crate, the first depth layer, while the orbit at the end shows the barrel and the cabinet behind it still unlabeled.
 {% endembed %}
 
@@ -226,7 +226,7 @@ The draw mode decides what happens to points that other objects already hold. Se
 
 A hidden object (an object, figure or class whose eye is off) never loses its points to a Pen or 3D Brush stroke, even in **Overwrite** mode: you cannot see what the stroke would paint over, so in **Unlabeled only** and **Overwrite** the stroke skips those points and they stay with the hidden object (**Overlay** never removes points from other objects). Under the Pen outline or the brush disc, the points of hidden objects are drawn dimmed, so you can see which points the stroke will skip. The first time a stroke skips such points, a short hint, _Points of hidden objects are kept_, appears next to the cursor.
 
-{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-7dd12fad87d24394ec7c35a019d962b5d9dcdae1%2F3d-pc-pen-hidden-objects-kept.mp4?alt=media&autoplay=1&loop=1" %}
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-7dd12fad87d24394ec7c35a019d962b5d9dcdae1%2Fpoint-cloud-pen-hidden-objects-kept.mp4?alt=media&autoplay=1&loop=1" %}
 The yellow barrel is hidden, an Overwrite outline for the cyan cabinet goes over it, and when the barrel is shown again it still holds all its points: the cabinet took only the points around and behind it.
 {% endembed %}
 
@@ -451,7 +451,7 @@ In the same menu, **Show empty classes** adds a header for classes with no objec
 
 A group row has the same buttons and menu as an object row and acts on all objects of the group, for example, hide a whole class or the color of its objects on their points.
 
-{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-942033031e2a2900707b8ce03b36ed8fbc0cd308%2F3d-pc-objects-group-hide.mp4?alt=media&autoplay=1&loop=1" %}
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-942033031e2a2900707b8ce03b36ed8fbc0cd308%2Fpoint-cloud-objects-group-hide.mp4?alt=media&autoplay=1&loop=1" %}
 The Objects panel grouped by Class, then the barrel class hidden with the eye of its group row: both barrels disappear from the view.
 {% endembed %}
 
