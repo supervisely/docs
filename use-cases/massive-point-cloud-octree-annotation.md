@@ -163,7 +163,9 @@ Select the target class and mark the structure with the [Point Cloud Pen](../lab
 
 In a dense scan, structures stand in front of each other. The Pen takes only the **first depth layer** of points inside the outline, so outlining a rack upright does not also take the wall behind it. While the outline is open, `[` `]` and `,` `.` move the depth band, `\` takes every layer, and `I` takes what lies outside the outline instead. See [Depth layers](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#depth-layers) for details.
 
-<figure><img src="../.gitbook/assets/3d-pc-episode/3d-pc-pen-first-layer.gif" alt="The Point Cloud Pen outlines the front of a vertical pipe in the 2.09-billion-point scan; the hint reads Depth: layer 1 of 2 (0.8–1.7 m), Enter closes the outline, and an orbit shows the labeled points on the front of the pipe"><figcaption><p>The Pen takes the first depth layer: the front of the pipe, not the wall behind it.</p></figcaption></figure>
+{% embed url="https://files.gitbook.com/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F-M4BHwRbuyIoH-xoF3Gv%2Fuploads%2Fgit-blob-ead240e730da47a3e0754f024b54e8691738c538%2F3d-pc-pen-depth-layers.mp4?alt=media&autoplay=1&loop=1" %}
+The Pen outline covers a crate and the barrel and cabinet behind it, and takes only the crate, the first depth layer: the orbit at the end shows the objects behind it still unlabeled.
+{% endembed %}
 
 {% hint style="info" %}
 One outline reads at most 8 million points. In a very large scan, draw a smaller outline, limit it with an [Area of Interest](#isolate-the-structure-with-area-of-interest), or select the structure's object first to narrow the depth. The [3D Brush](../labeling/3D-Point-Clouds/3D-point-cloud-episodes-2/README.md#id-3d-brush) works on point clouds loaded whole, so use the Pen on streamed scans.
