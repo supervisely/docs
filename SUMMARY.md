@@ -272,6 +272,7 @@
   * [Data Folder](enterprise/data-folder/README.md)
   * [Firewall](enterprise/firewall/README.md)
   * [HTTP Proxy](enterprise/http-proxy/README.md)
+  * [Internal Addresses](enterprise/internal-addresses/README.md)
   * [Offline usage](enterprise/offline-usage/README.md)
   * [Multi-disk usage](enterprise/multi-disk/README.md)
   * [Managed Postgres](enterprise/managed-postgres/README.md)
