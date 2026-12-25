@@ -179,6 +179,7 @@
   * [Server stats and errors](collaboration/admin-panel/server-stats-and-errors.md)
 * [Teams & workspaces](collaboration/teams.md)
 * [Members](collaboration/members.md)
+  * [Member fields by role](collaboration/team-member-fields.md)
 * [Issues](labeling/issues/README.md)
 * [Guides & Exams](labeling/exams/README.md)
 * [Activity log](collaboration/Activity-Log.md)
