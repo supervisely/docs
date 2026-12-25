@@ -28,6 +28,8 @@ A comma-separated list. An entry without a port allows every port.
 
 Wildcards are not supported. `localhost`, `127.0.0.0/8` and `169.254.0.0/16` can not be allowed. If an entry is wrong, the services do not start, and their log names the entry.
 
+Teams connect Google Cloud with a service account key or a user's login (`authorized_user`); to let them use other credentials, such as workload identity federation, set `TEAM_GOOGLE_CREDENTIALS=any`.
+
 ### Find what you use
 
 Before you update, run the new version of the `api` image next to the running one. The command only reads the database and prints the hosts that need an entry:
